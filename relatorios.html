@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Relatórios</title>
+
+<link rel="stylesheet" href="css/dashboard.css">
+
+</head>
+
+
+<body>
+
+
+<div class="conteudo">
+
+
+<h1>📄 Relatórios</h1>
+
+
+<div class="cards">
+
+
+<div class="card saldo">
+
+<h3>Saldo</h3>
+
+<h2 id="saldoRelatorio">
+R$ 0,00
+</h2>
+
+</div>
+
+
+<div class="card receita">
+
+<h3>Receitas</h3>
+
+<h2 id="receitasRelatorio">
+R$ 0,00
+</h2>
+
+</div>
+
+
+<div class="card despesa">
+
+<h3>Despesas</h3>
+
+<h2 id="despesasRelatorio">
+R$ 0,00
+</h2>
+
+</div>
+
+
+</div>
+
+
+
+<div class="lancamentos">
+
+
+<h2>Exportar</h2>
+
+
+<button onclick="exportarCSV()">
+
+📊 Exportar Excel
+
+</button>
+
+
+<button onclick="window.print()">
+
+🖨️ Imprimir
+
+</button>
+
+
+</div>
+
+
+
+<table>
+
+
+<thead>
+
+<tr>
+
+<th>Descrição</th>
+
+<th>Valor</th>
+
+<th>Tipo</th>
+
+<th>Data</th>
+
+</tr>
+
+</thead>
+
+
+<tbody id="tabelaRelatorio">
+
+</tbody>
+
+
+</table>
+
+
+
+</div>
+
+
+<script src="js/utils.js"></script>
+
+<script src="js/relatorios.js"></script>
+
+
+</body>
+
+</html>

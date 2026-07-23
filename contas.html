@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Contas</title>
+
+<link rel="stylesheet" href="css/dashboard.css">
+
+</head>
+
+
+<body>
+
+
+<div class="conteudo">
+
+
+<h1>📅 Contas a Pagar</h1>
+
+
+<div class="lancamentos">
+
+
+<input
+id="nomeConta"
+placeholder="Nome da conta">
+
+
+<input
+id="valorConta"
+type="number"
+placeholder="Valor">
+
+
+<input
+id="vencimento"
+type="date">
+
+
+<button onclick="adicionarConta()">
+
+Adicionar Conta
+
+</button>
+
+
+</div>
+
+
+<h2>Minhas contas</h2>
+
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Conta</th>
+<th>Valor</th>
+<th>Vencimento</th>
+<th>Status</th>
+<th>Ação</th>
+
+</tr>
+
+</thead>
+
+
+<tbody id="tabelaContas">
+
+</tbody>
+
+
+</table>
+
+
+</div>
+
+
+<script src="js/utils.js"></script>
+
+<script src="js/contas.js"></script>
+
+
+</body>
+
+</html>

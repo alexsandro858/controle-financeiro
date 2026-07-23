@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Configurações</title>
+
+<link rel="stylesheet" href="css/dashboard.css">
+
+</head>
+
+
+<body>
+
+
+<div class="conteudo">
+
+
+<h1>⚙️ Configurações</h1>
+
+
+<div class="lancamentos">
+
+
+<h2>👤 Perfil</h2>
+
+
+<input 
+id="nomePerfil"
+placeholder="Nome de exibição">
+
+
+<button onclick="salvarPerfil()">
+Salvar nome
+</button>
+
+
+</div>
+
+
+
+<div class="lancamentos">
+
+
+<h2>💾 Backup</h2>
+
+
+<button onclick="exportarBackup()">
+
+📥 Baixar Backup
+
+</button>
+
+
+
+<input 
+type="file"
+id="arquivoBackup">
+
+
+<button onclick="importarBackup()">
+
+📤 Restaurar Backup
+
+</button>
+
+
+</div>
+
+
+
+</div>
+
+
+<script src="js/configuracoes.js"></script>
+
+
+</body>
+
+</html>
