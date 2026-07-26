@@ -1,34 +1,221 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
+
     <meta charset="UTF-8">
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Despesas</title>
-    <link rel="stylesheet" href="style.css">
+
+    <title>Despesas | Meu Financeiro Pro</title>
+
+    <link rel="stylesheet" href="css/dashboard.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
 </head>
 
 <body>
 
-<header>
-    <h1>💸 Despesas</h1>
-</header>
+<div class="sidebar">
 
-<main>
-    <h2>Adicionar despesa</h2>
-
-    <input type="text" placeholder="Nome da despesa">
-    <input type="number" placeholder="Valor">
-
-    <button>Salvar</button>
-
-    <h2>Lista de despesas</h2>
+    <h2>💰 Financeiro</h2>
 
     <ul>
-        <li>Nenhuma despesa cadastrada</li>
+
+        <li onclick="location.href='dashboard.html'">🏠 Dashboard</li>
+
+        <li onclick="location.href='receitas.html'">💵 Receitas</li>
+
+        <li class="ativo">💸 Despesas</li>
+
+        <li onclick="location.href='cartoes.html'">💳 Cartões</li>
+
+        <li onclick="location.href='metas.html'">🎯 Metas</li>
+
+        <li onclick="location.href='relatorios.html'">📊 Relatórios</li>
+
+        <li onclick="location.href='contas.html'">📅 Contas</li>
+
+        <li onclick="location.href='analise.html'">🤖 IA Financeira</li>
+
+        <li onclick="location.href='configuracoes.html'">⚙ Configurações</li>
+
     </ul>
 
-    <a href="index.html">⬅ Voltar</a>
-</main>
+</div>
+
+<div class="conteudo">
+
+<header>
+
+<h1>💸 Despesas</h1>
+
+</header>
+
+<section class="cards">
+
+<div class="card despesa">
+
+<h3>Total de Despesas</h3>
+
+<h2 id="totalDespesas">
+
+R$ 0,00
+
+</h2>
+
+</div>
+
+<div class="card">
+
+<h3>Quantidade</h3>
+
+<h2 id="quantidadeDespesas">
+
+0
+
+</h2>
+
+</div>
+
+<div class="card">
+
+<h3>Maior Gasto</h3>
+
+<h2 id="maiorDespesa">
+
+R$ 0,00
+
+</h2>
+
+</div>
+
+</section>
+
+<section class="grafico">
+
+<h2>Despesas por Categoria</h2>
+
+<canvas id="graficoDespesas"></canvas>
+
+</section>
+
+<section class="lancamentos">
+
+<h2>Nova Despesa</h2>
+
+<input
+type="text"
+id="descricao"
+placeholder="Descrição">
+
+<input
+type="number"
+id="valor"
+placeholder="Valor">
+
+<select id="categoria">
+
+<option value="alimentacao">🍔 Alimentação</option>
+
+<option value="transporte">🚗 Transporte</option>
+
+<option value="moradia">🏠 Moradia</option>
+
+<option value="saude">💊 Saúde</option>
+
+<option value="educacao">📚 Educação</option>
+
+<option value="lazer">🎮 Lazer</option>
+
+<option value="compras">🛒 Compras</option>
+
+<option value="outros">📦 Outros</option>
+
+</select>
+
+<input
+type="date"
+id="data">
+
+<button onclick="adicionarDespesa()">
+
+Adicionar Despesa
+
+</button>
+
+</section>
+
+<section>
+
+<h2>Histórico</h2>
+
+<div class="filtros">
+
+<input
+type="text"
+id="pesquisa"
+placeholder="Pesquisar">
+
+<select id="filtroCategoria">
+
+<option value="todos">Todas Categorias</option>
+
+<option value="alimentacao">Alimentação</option>
+
+<option value="transporte">Transporte</option>
+
+<option value="moradia">Moradia</option>
+
+<option value="saude">Saúde</option>
+
+<option value="educacao">Educação</option>
+
+<option value="lazer">Lazer</option>
+
+<option value="compras">Compras</option>
+
+<option value="outros">Outros</option>
+
+</select>
+
+</div>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Descrição</th>
+
+<th>Categoria</th>
+
+<th>Valor</th>
+
+<th>Data</th>
+
+<th>Ações</th>
+
+</tr>
+
+</thead>
+
+<tbody id="tabelaDespesas">
+
+</tbody>
+
+</table>
+
+</section>
+
+</div>
+
+<script src="js/utils.js"></script>
+
+<script src="js/despesas.js"></script>
 
 </body>
+
 </html>

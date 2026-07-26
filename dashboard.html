@@ -16,6 +16,8 @@
 
 <body>
 
+<button id="menuMobile">☰</button>
+
 <div class="sidebar">
 
     <h2>💰 Financeiro</h2>
@@ -25,8 +27,8 @@
         <li onclick="location.href='receitas.html'">💵 receitas</li>
         <li onclick="location.href='despesas.html'">💸 despesas</li>
         <li onclick="location.href='cartoes.html'">💳 Cartões</li>
-        <li onclick="location.href='metas.html'">🎯 Metas<li>
-        <li onclick="location.href='relatorios.html'">📊Relatórios</li>>
+        <li onclick="location.href='metas.html'">🎯 Metas</li>
+        <li onclick="location.href='relatorios.html'">📊Relatórios</li>
         <li onclick="location.href='configuracoes.html'">⚙️Configurações</li>
         <li onclick="location.href='contas.html'">📅 Contas<li>
         <li onclick="location.href='analise.html'">🤖 Análise</li>
@@ -46,7 +48,7 @@
 
             👤 <span id="nomeUsuario"></span>
             
-            <button>onclick="alternarTema()">
+            <button onclick="alternarTema()">
 
             </button>
 
@@ -173,8 +175,6 @@ Despesas
 Adicionar
 </button>
 
-<option value="saude"select>
-
 </div>
 
         <table>
@@ -217,6 +217,34 @@ navigator.serviceWorker.register("service-worker.js");
 
 </script>
 
+<script>
+document.getElementById("menuMobile").addEventListener("click", function () {
+    document.querySelector(".sidebar").classList.toggle("ativo");
+});
+</script>
+
 </body>
 
 </html>
+#menuMobile{
+    display:none;
+    position:fixed;
+    top:15px;
+    left:15px;
+    font-size:28px;
+    background:#1f2937;
+    color:white;
+    border:none;
+    border-radius:8px;
+    padding:8px 12px;
+    cursor:pointer;
+    z-index:2000;
+}
+
+@media (max-width:768px){
+
+    #menuMobile{
+        display:block;
+    }
+
+}

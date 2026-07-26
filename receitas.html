@@ -3,32 +3,193 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Receitas</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Receitas | Meu Financeiro Pro</title>
+
+    <link rel="stylesheet" href="css/dashboard.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 
 <body>
 
-<header>
-    <h1>💰 Receitas</h1>
-</header>
+<div class="sidebar">
 
-<main>
-    <h2>Adicionar receita</h2>
-
-    <input type="text" placeholder="Nome da receita">
-    <input type="number" placeholder="Valor">
-
-    <button>Salvar</button>
-
-    <h2>Lista de receitas</h2>
+    <h2>💰 Financeiro</h2>
 
     <ul>
-        <li>Nenhuma receita cadastrada</li>
+        <li onclick="location.href='dashboard.html'">🏠 Dashboard</li>
+        <li class="ativo">💵 Receitas</li>
+        <li onclick="location.href='despesas.html'">💸 Despesas</li>
+        <li onclick="location.href='cartoes.html'">💳 Cartões</li>
+        <li onclick="location.href='metas.html'">🎯 Metas</li>
+        <li onclick="location.href='relatorios.html'">📊 Relatórios</li>
+        <li onclick="location.href='contas.html'">📅 Contas</li>
+        <li onclick="location.href='analise.html'">🤖 IA Financeira</li>
+        <li onclick="location.href='configuracoes.html'">⚙ Configurações</li>
     </ul>
 
-    <a href="index.html">⬅ Voltar</a>
-</main>
+</div>
+
+<div class="conteudo">
+
+<header>
+
+<h1>💵 Receitas</h1>
+
+</header>
+
+<section class="cards">
+
+<div class="card receita">
+
+<h3>Total de Receitas</h3>
+
+<h2 id="totalReceitas">
+R$ 0,00
+</h2>
+
+</div>
+
+<div class="card">
+
+<h3>Quantidade</h3>
+
+<h2 id="quantidadeReceitas">
+0
+</h2>
+
+</div>
+
+<div class="card">
+
+<h3>Média</h3>
+
+<h2 id="mediaReceitas">
+R$ 0,00
+</h2>
+
+</div>
+
+</section>
+
+<section class="grafico">
+
+<h2>Receitas por Categoria</h2>
+
+<canvas id="graficoReceitas"></canvas>
+
+</section>
+
+<section class="lancamentos">
+
+<h2>Nova Receita</h2>
+
+<input
+type="text"
+id="descricao"
+placeholder="Descrição">
+
+<input
+type="number"
+id="valor"
+placeholder="Valor">
+
+<select id="categoria">
+
+<option value="salario">💼 Salário</option>
+
+<option value="freelance">💻 Freelance</option>
+
+<option value="investimentos">📈 Investimentos</option>
+
+<option value="presente">🎁 Presente</option>
+
+<option value="vendas">🛒 Vendas</option>
+
+<option value="extra">💵 Extra</option>
+
+<option value="outros">📦 Outros</option>
+
+</select>
+
+<input
+type="date"
+id="data">
+
+<button onclick="adicionarReceita()">
+
+Adicionar Receita
+
+</button>
+
+</section>
+
+<section>
+
+<h2>Histórico</h2>
+
+<div class="filtros">
+
+<input
+type="text"
+id="pesquisa"
+placeholder="Pesquisar">
+
+<select id="filtroCategoria">
+
+<option value="todos">Todas Categorias</option>
+
+<option value="salario">Salário</option>
+
+<option value="freelance">Freelance</option>
+
+<option value="investimentos">Investimentos</option>
+
+<option value="presente">Presente</option>
+
+<option value="vendas">Vendas</option>
+
+<option value="extra">Extra</option>
+
+<option value="outros">Outros</option>
+
+</select>
+
+</div>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Descrição</th>
+
+<th>Categoria</th>
+
+<th>Valor</th>
+
+<th>Data</th>
+
+<th>Ações</th>
+
+</tr>
+
+</thead>
+
+<tbody id="tabelaReceitas">
+
+</tbody>
+
+</table>
+
+</section>
+
+</div>
+
+<script src="js/utils.js"></script>
+<script src="js/receitas.js"></script>
 
 </body>
+
 </html>
